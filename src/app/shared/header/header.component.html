@@ -32,7 +32,8 @@
 
             </a>
 
-            <button class="navbar-toggler"
+            <button #navbarToggler
+                    class="navbar-toggler"
                     type="button"
                     data-bs-toggle="collapse"
                     data-bs-target="#mainNavbar"
@@ -52,7 +53,8 @@
                         <a class="nav-link"
                            routerLink="/"
                            routerLinkActive="active"
-                           [routerLinkActiveOptions]="{ exact: true }">
+                           [routerLinkActiveOptions]="{ exact: true }"
+                           (click)="closeMenu(navbarToggler)">
                             Home
                         </a>
                     </li>
@@ -60,7 +62,8 @@
                     <li class="nav-item">
                         <a class="nav-link"
                            routerLink="/about"
-                           routerLinkActive="active">
+                           routerLinkActive="active"
+                           (click)="closeMenu(navbarToggler)">
                             About
                         </a>
                     </li>
@@ -68,7 +71,8 @@
                     <li class="nav-item">
                         <a class="nav-link"
                            routerLink="/services"
-                           routerLinkActive="active">
+                           routerLinkActive="active"
+                           (click)="closeMenu(navbarToggler)">
                             Services
                         </a>
                     </li>
@@ -76,7 +80,8 @@
                     <li class="nav-item">
                         <a class="nav-link"
                            routerLink="/gallery"
-                           routerLinkActive="active">
+                           routerLinkActive="active"
+                           (click)="closeMenu(navbarToggler)">
                             Gallery
                         </a>
                     </li>
@@ -84,7 +89,8 @@
                     <li class="nav-item">
                         <a class="nav-link"
                            routerLink="/contact"
-                           routerLinkActive="active">
+                           routerLinkActive="active"
+                           (click)="closeMenu(navbarToggler)">
                             Contact
                         </a>
                     </li>
@@ -92,7 +98,8 @@
                     <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
 
                         <a class="navbar-btn"
-                           routerLink="/appointment">
+                           routerLink="/appointment"
+                           (click)="closeMenu(navbarToggler)">
 
                             Book Appointment
 
