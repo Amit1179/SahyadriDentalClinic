@@ -1,0 +1,265 @@
+<section class="appointment-hero">
+
+    <div class="page-container">
+
+        <h1>Book an Appointment</h1>
+
+        <p>
+            Schedule your visit with Dr. Pratindya Bhosale.
+            Fill out the form below and we'll contact you to confirm your appointment.
+        </p>
+
+    </div>
+
+</section>
+
+<section class="appointment-section">
+
+    <div class="page-container">
+
+        <div class="row g-5">
+
+            <div class="col-lg-8">
+
+                <div class="appointment-form">
+
+                    <h2 class="mb-4">Appointment Details</h2>
+
+                    <form #appointmentForm="ngForm" (ngSubmit)="submitAppointment()">
+
+                        <div class="row">
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="PatientName" class="form-label">Patient Name</label>
+
+                                <input name="patientName"
+                                       [(ngModel)]="appointment.patientName"
+                                       id="PatientName"
+                                       class="form-control"
+                                       maxlength="100"
+                                       placeholder="Enter your name"
+                                       (input)="validateName()" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="Mobile" class="form-label">Mobile</label>
+
+                                <input name="mobile"
+                                       [(ngModel)]="appointment.mobile"
+                                       id="Mobile"
+                                       class="form-control"
+                                       maxlength="10"
+                                       minlength="10"
+                                       inputmode="numeric"
+                                       placeholder="9876543210"
+                                       (input)="validateMobile()" />
+
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+
+                                <label for="Age" class="form-label">Age</label>
+
+                                <input name="age"
+                                       [(ngModel)]="appointment.age"
+                                       id="Age"
+                                       type="number"
+                                       class="form-control"
+                                       min="1"
+                                       max="120" />
+
+                            </div>
+
+                            <div class="col-md-3 mb-3">
+
+                                <label for="Gender" class="form-label">Gender</label>
+
+                                <select name="gender"
+                                        [(ngModel)]="appointment.gender"
+                                        id="Gender"
+                                        class="form-select">
+
+                                    <option value="">Select</option>
+                                    <option>Male</option>
+                                    <option>Female</option>
+                                    <option>Other</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="Service" class="form-label">Service</label>
+
+                                <select name="service"
+                                        [(ngModel)]="appointment.service"
+                                        id="Service"
+                                        class="form-select">
+
+                                    <option value="">Select Service</option>
+
+                                    <option>General Dentistry</option>
+                                    <option>Root Canal Treatment</option>
+                                    <option>Scaling & Cleaning</option>
+                                    <option>Dental Filling</option>
+                                    <option>Smile Designing</option>
+                                    <option>Teeth Whitening</option>
+                                    <option>Dental Crowns</option>
+                                    <option>Facial Aesthetics</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="PreferredDate"
+                                       class="form-label">Preferred Date</label>
+
+                                <input name="preferredDate"
+                                       [(ngModel)]="appointment.preferredDate"
+                                       id="PreferredDate"
+                                       type="date"
+                                       class="form-control"
+                                       [min]="today" />
+
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+
+                                <label for="PreferredTime" class="form-label">Preferred Time</label>
+
+                                <select name="preferredTime" [(ngModel)]="appointment.preferredTime" id="PreferredTime" class="form-select">
+
+                                    <option value="">Select Time Slot</option>
+
+                                    <option value="08:00">08:00 AM - 09:00 AM</option>
+                                    <option value="09:00">09:00 AM - 10:00 AM</option>
+                                    <option value="10:00">10:00 AM - 11:00 AM</option>
+                                    <option value="11:00">11:00 AM - 12:00 PM</option>
+                                    <option value="12:00">12:00 PM - 01:00 PM</option>
+
+                                    <option value="14:00">02:00 PM - 03:00 PM</option>
+                                    <option value="15:00">03:00 PM - 04:00 PM</option>
+                                    <option value="16:00">04:00 PM - 05:00 PM</option>
+                                    <option value="17:00">05:00 PM - 06:00 PM</option>
+                                    <option value="18:00">06:00 PM - 07:00 PM</option>
+                                    <option value="19:00">07:00 PM - 08:00 PM</option>
+
+                                </select>
+
+                            </div>
+
+                            <div class="col-12 mb-4">
+
+                                <label for="Message"
+                                       class="form-label">Message</label>
+
+                                <textarea name="message"
+                                          [(ngModel)]="appointment.message"
+                                          id="Message"
+                                          rows="5"
+                                          class="form-control"
+                                          placeholder="Describe your dental concern (optional)"></textarea>
+
+                            </div>
+
+                        </div>
+
+                        <button type="submit"
+                                class="btn-book">
+
+                            Book Appointment
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-4">
+
+                <div class="appointment-card">
+
+                    <h3>Clinic Information</h3>
+
+                    <hr>
+
+                    <p>
+
+                        <i class="bi bi-clock-fill"></i>
+
+                        <strong>Working Hours</strong>
+
+                        <br>
+
+                        Monday - Saturday
+
+                        <br>
+
+                        10:00 AM - 8:00 PM
+
+                    </p>
+
+                    <hr>
+
+                    <p>
+
+                        <i class="bi bi-telephone-fill"></i>
+
+                        <strong>Phone</strong>
+
+                        <br>
+
+                        +91 88309 79346
+
+                    </p>
+
+                    <hr>
+
+                    <p>
+
+                        <i class="bi bi-geo-alt-fill"></i>
+
+                        <strong>Location</strong>
+
+                        <br>
+
+                        Latur, Maharashtra
+
+                    </p>
+
+                    <div class="d-flex gap-3 mt-4">
+
+                        <a href="tel:+91 96045 55392"
+                           class="btn-call flex-fill">
+
+                            Call Now
+
+                        </a>
+
+                        <a href="https://maps.app.goo.gl/5gogMqhWp1hhDREj7"
+                           target="_blank"
+                           class="btn-book flex-fill">
+
+                            Get Directions
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
